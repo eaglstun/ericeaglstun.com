@@ -34,7 +34,7 @@ class CustomPrevNext{
 		// also, it would be nice, if it iterates through wp_get_object_terms()
 		// results if a next or prev post is not found
 		global $post, $wp_query;
-		
+
 		// @TODO make 'portfolio_category' dynamic
 		$cats = wp_get_object_terms( $post->ID, 'portfolio_category', array('fields' => 'ids') );
 		
@@ -92,4 +92,4 @@ class CustomPrevNext{
 	}
 }
 
-CustomPrevNext::setup();
+//CustomPrevNext::setup();

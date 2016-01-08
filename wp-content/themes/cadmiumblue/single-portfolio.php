@@ -39,8 +39,8 @@
 	 		
 			<div id="prev_next">
 				<? 
-					next_post_link( '<div class="next">%link</div>', '&laquo; %title', FALSE, array(1) ); 
-					previous_post_link( '<div class="prev">%link</div>', '%title &raquo;', FALSE, array(1) ); 	 
+					next_post_link( '<div class="next">%link</div>', '&laquo; %title', TRUE, array(1), 'portfolio_category' ); 
+					previous_post_link( '<div class="prev">%link</div>', '%title &raquo;', TRUE, array(1), 'portfolio_category' ); 	 
 				?>
 				<br style="clear:both"/>
 			</div>

@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<link rel="stylesheet" type="text/css" media="all" href="<? bloginfo( 'stylesheet_url' ); ?>?<?= VERSION; ?>" />
+	<link rel="stylesheet" type="text/css" media="all" href="<? bloginfo( 'stylesheet_url' ); ?>?<?= constant('VERSION'); ?>" />
 	
 	<link rel="alternate" type="application/rss+xml" title="RSS" href="<? bloginfo( 'rdf_url' ); ?>" />
 	<link rel="alternate" type="application/rss+xml" title="ATOM" href="<? bloginfo( 'atom_url' ); ?>" />

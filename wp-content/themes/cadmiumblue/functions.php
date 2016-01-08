@@ -1,5 +1,8 @@
 <?
 
+if( !defined('VERSION') )
+	define( 'VERSION', '1452274595' );
+
 function cad_title(){
 	$title = get_bloginfo( 'name', 'display' );
 	$title .= wp_title( '|', false, 'left' );
