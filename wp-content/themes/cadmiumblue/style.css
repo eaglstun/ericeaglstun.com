@@ -1,0 +1,313 @@
+/*
+Theme Name: Cadmium Blue Simple
+Theme URI: 
+Author: Eric Eaglstun
+Author URI: 
+Description: 
+Version: 0.4
+License: GNU General Public License
+License URI: 
+Tags: 
+*/
+
+@font-face {
+	font-family: Moderna;
+	src: url( 'MgOpenModernaRegular.ttf' );
+}
+
+*{
+	font-family: Moderna, "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-weight: 200;
+	margin: 0;
+	padding: 0;
+}
+
+html, body {
+	height: 100%;
+}
+
+html{
+	padding: 0 1em;
+}
+
+.wrapper {
+	min-height: 100%;
+	height: auto !important;
+	height: 100%;
+	margin: 0 auto -50px; /* the bottom margin is the negative value of the footer's height */
+}
+
+.push {
+	height: 50px; /* .push must be the same height as .footer */
+}
+
+a{
+	background-color: #fafafa;
+	border-radius: .33em;
+	color: #333;
+	padding: .25em;
+	text-decoration: none;
+	-moz-transition: color 200ms ease 0s, background-color 200ms ease 0s;
+}
+
+a.current{
+	background-color: #fff;
+}
+
+a img{
+	padding: 2px;
+}
+
+a:hover{
+	background-color: #333;
+	color: #eee;
+}
+
+a.current:hover{
+	background-color: #fff;
+	color: #333;
+	cursor: default;
+}
+
+a.thumb{
+	display: block;
+	float: left;
+	margin: 0 1em 1em 0;
+}
+
+a.thumb span{
+	font-size: .7em;
+	letter-spacing: .025em;
+	padding: .7em;
+}
+
+p{
+	line-height: 1.6em;
+	margin: .25em 0 1.25em 0;
+}
+
+h1{
+	font-size: 1em;
+	line-height: 1.6em;
+	margin: 0 0 1em 0;
+	text-transform: uppercase;
+	width: 10em;
+}
+
+h1 a{
+	display: block;
+}
+
+h2{
+	font-size: 1em;
+	line-height: 1.4em;
+	margin: .18em 0 .18em 0;
+}
+
+h3{
+	font-size: .9em;
+	line-height: 1.3em;
+	margin: 0 0 1em 0;
+}
+
+#content h2{
+	font-size: 1.2em;
+}
+
+ul li{
+	list-style-type: none;
+	margin: 0 0 1em 1em;
+}
+
+ul#mainnav{
+	/* background-color: #ddd; */
+	float: left;
+	width: 10em;
+}
+
+ul#mainnav li{
+	list-style-type: none;
+	margin: 0 0 1em 0;
+	text-transform: uppercase;
+}
+
+ul#mainnav li a{
+	display: block;
+}
+
+ul#mainnav ul{
+	margin-left: 2em;
+}
+
+div#main{
+	margin: 0 0 0 12em;
+	
+}
+
+div#footer{
+	/* background-color: #eee; */
+	clear: both;
+	color: #ccc;
+	font-size: .6em;
+	height: 50px;
+	line-height: 50px;
+	text-align: center;
+}
+
+form#contact{
+	display: block;
+	margin-left: 25em;
+}
+
+div#contact-content{
+	float:left; 
+	width: 24em;
+}
+
+label{
+	display: block;
+	width: 10em;
+}
+
+input{
+	font-size: 1em;
+}
+
+input[type=text]{
+	border: 1px solid #333;
+	margin: 0 0 1em 0;
+	width: 9em;
+}
+
+input[type=submit]{
+	background-color: #eee;
+	border-radius: 1em;
+	border-width: 0px;
+	cursor: pointer;
+	-moz-transition: color 200ms ease 0s, background-color 200ms ease 0s;
+}
+
+input[type=submit]:hover{
+	background-color: #333;
+	color: #eee;
+}
+
+textarea{
+	border: 1px solid #333;
+	height: 5em;
+	font-size: 1em;
+	margin: 0 0 1em 0;
+	width: 19em;
+}
+
+.error{
+	color: #f00;
+}
+
+div#prev_next{
+	margin: 2em 0 2em 0;
+}
+
+div#prev_next .prev{
+	float: right;
+}
+
+div#prev_next .next{
+	float: left;
+}
+
+p#terms{
+	font-size: .8em;
+}
+
+img.art{
+	float: left;
+	margin: 0 1em 1em 0;
+}
+
+div#images{
+	display: relative;
+	height: 100%;
+	overflow: auto; 
+}
+
+div#images img{
+	display: block;
+}
+
+div#content{
+	display: block;
+	line-height: 2em;
+}
+
+ul#links{
+	display: block;
+	padding: 0 0 1em 0;
+}
+
+ul#links li{
+	display: inline-table;
+	margin: 0 1em 2em 0;
+}
+
+.alignright{
+	float: right;
+	margin: 0 0 0 1em;
+}
+
+.alignleft{
+	float: left;
+	margin: 0 1em 0 0;
+}
+
+@media screen and (max-width: 640px){
+	body{
+		
+	}
+	
+	html{
+		padding: 0 .5em;
+	}
+	
+	ul#mainnav{
+		float: none;
+		margin: 0 0 2em 0;
+		width: 100%;
+	}
+	
+	ul#mainnav li{
+		display: inline;
+	}
+	
+	ul#mainnav li a{
+		display: inline;
+		margin: 0 1em 0 0;
+	}
+	
+	ul#mainnav ul{
+		margin: 1em;	
+	}
+	
+	div#main{
+		margin-left: 0;
+	}
+	
+	form#contact{
+		display: block;
+		margin-left: 0;
+	}
+	
+	div#contact-content{
+		float: none; 
+		width: 100%;
+	}
+	
+	img{
+		max-width: 100%;
+	}
+	
+	a.thumb img{
+		height: auto;
+		width: 110px;
+	}
+}
