@@ -3,7 +3,7 @@
 Plugin Name: Cadmium Blue
 Plugin URI:
 Description: 
-Version: 0.4
+Version: 0.5
 Author: Eric Eaglstun
 Author URI: http://ericeaglstun.com
 */
@@ -16,7 +16,7 @@ class cadmiumblue{
 	
 	private static $IS_AJAX = FALSE;
 	
-	/*
+	/**
 	*
 	*	@return NULL
 	*	@version 1.0
@@ -57,7 +57,7 @@ class cadmiumblue{
 			return;
 	}
 	
-	/*
+	/**
 	*	attached to `the_posts` action
 	*	sets main nav
 	*	@param array of WP_Post objects
@@ -73,7 +73,7 @@ class cadmiumblue{
 		return $posts;
 	}
 	
-	/*
+	/**
 	*	register `portfolio` post type and `portfolio_category` taxonomy
 	*	@return NULL
 	*/
@@ -129,7 +129,7 @@ class cadmiumblue{
 		$wp_post_types['post']->rewrite = array('slug'=>'notes' );
 	}
 	
-	/*
+	/**
 	*	show all posts on taxonomy pages (no limits)
 	*	@param string
 	*	@param WP_Query
@@ -142,7 +142,7 @@ class cadmiumblue{
 		return $sql;
 	}
 	
-	/*
+	/**
 	*	show most post types in
 	*	@param string
 	*	@param WP_Query
@@ -158,7 +158,7 @@ class cadmiumblue{
 		return $sql;
 	}
 	
-	/*
+	/**
 	*
 	*	@param int
 	*	@param
@@ -179,7 +179,7 @@ class cadmiumblue{
 			return FALSE;
 	}
 	
-	/*
+	/**
 	*
 	*/
 	static public function register_taxonomy(){
@@ -187,7 +187,7 @@ class cadmiumblue{
 		add_post_type_support( 'page', 'page_category' );
 	}
 	
-	/*
+	/**
 	*
 	*/
 	public static function template_redirect(){
@@ -203,7 +203,7 @@ class cadmiumblue{
 		}
 	}
 	
-	/*
+	/**
 	*	output the ajax content if this is an XMLHttpRequest
 	*/
 	public static function wp_footer(){
@@ -223,7 +223,7 @@ class cadmiumblue{
 		}
 	}
 	
-	/*
+	/**
 	*	for debugging the current template
 	*	@param string
 	*	@return string
@@ -234,7 +234,7 @@ class cadmiumblue{
 		return $template;
 	}
 	
-	/*
+	/**
 	*	for debugging the main request query
 	*	@param string
 	*	@return string
@@ -246,20 +246,21 @@ class cadmiumblue{
 	}
 }
 
+/**
+*
+*/
 function main_nav( &$wp_query ){
 	global $wpdb;
 	
 	$o = get_queried_object();
-	//ddbug( $o );
+	
 	
 	if( isset($o->term_id) ){
 		$post_id = 0;
-		$term_id = (int) $o->term_id;
+		$term_id_current = (int) $o->term_id;
 		$tax = (string) $o->taxonomy;
-		
-		// @TODO get all term parents
-		$term_ids = $term_id;
-		
+
+		$term_ids_parents = implode( ', ', array_merge(get_ancestors($term_id_current, $tax), array($term_id_current)) );
 	} elseif( isset($o->post_type) ){
 		$post_id = (int) $o->ID;
 		
@@ -271,25 +272,27 @@ function main_nav( &$wp_query ){
 				ORDER BY P.post_type ASC, P.post_name ASC, TX.taxonomy ASC, T.name ASC";
 		$res = $wpdb->get_results( $sql );
 		
-		$term_ids = array_map( 'term_ids', $res );
-		$term_ids = count( $res ) ? implode( ', ', $term_ids ) : 0;
+		$term_id_current = $term_ids_parents = count( $res ) ? implode( ', ', array_map( 'term_ids', $res ) ) : 0;
 		$term_tax_id = 0;
 	} else {
 		$post_id = 0;
-		$term_ids = 0;
+		$term_id_current = 0;
+		$term_ids_parents = 0;
 	}
 	
+	
+
 	$sql = "( SELECT T.term_id AS `id`, T.name, TX.parent, TX.taxonomy AS `type_name`, 'taxonomy' AS `type`, 
-			  	IF( T.term_id IN( $term_ids ) AND $post_id = 0, 1, '' ) AS `cur`, 
+			  	IF( T.term_id IN( $term_id_current ) AND $post_id = 0, 1, '' ) AS `cur`, 
 			  	TX.count AS `count`, 
-			  	A.showing = 1 OR TX.parent = 0 OR TX.parent IN( $term_ids ) AS `showing`,
+			  	A.showing = 1 OR TX.parent = 0 OR TX.parent IN( $term_ids_parents ) AS `showing`,
 			  	'' AS `showing_children`
 			  	
 			  FROM wp_terms T 
 			  
 			  LEFT JOIN wp_term_taxonomy TX ON T.term_id = TX.term_id 
 			  LEFT JOIN (
-			  		SELECT MAX(IF( TX.term_id IN( $term_ids ), 1, '' )) AS `showing`, TX.parent
+			  		SELECT MAX(IF( TX.term_id IN( $term_id_current ), 1, '' )) AS `showing`, TX.parent
 			  		FROM wp_term_taxonomy TX
 			  		GROUP BY TX.parent
 			  ) AS A ON TX.parent = A.parent
@@ -329,10 +332,13 @@ function main_nav( &$wp_query ){
 	$res = $wpdb->get_results( $sql );
 	//ddbug( $res, $sql );
 	
+
 	$menu = new CBNavWalker;
 	$menu->db_fields = array( 'id' => 'id', 'parent' => 'parent' );
 	$html = $menu->walk( $res, 0, array(0 => array()) );
 	
+	//ddbug( $html );
+
 	return $html;
 }
 

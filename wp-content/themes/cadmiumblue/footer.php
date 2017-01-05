@@ -10,7 +10,7 @@
 <? wp_footer(); ?>
 </body>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.1/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
 <script src="/wp-content/themes/cadmiumblue/js.js?v=<?= VERSION; ?>"></script>
 <?
 if( method_exists($wpdb, 'stats') ) echo $wpdb->stats(); 

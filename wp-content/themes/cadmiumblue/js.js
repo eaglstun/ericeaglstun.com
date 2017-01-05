@@ -1,16 +1,17 @@
 //
+"use strict";
+
 $ = jQuery;
 
 // key is url, value is { html: string, menu: string, title: string }
-cache = {};
+var cache = {};
 
 // todo left and right arrows
 
 // ajax everything!
-// TODO make this work in browsers other than firefox
 if( history.pushState ){
 	$(document).delegate( 'a', 'click', function(e){
-		href = this.href;
+		var href = this.href;
 		
 		if( e.metaKey ){
 			// dont intercept cmd click
@@ -56,8 +57,6 @@ if( history.pushState ){
 				break;
 		}
 		
-		console.log( e.keyCode, href );
-		
 		if( href ){
 			handle( href );
 		}
@@ -73,7 +72,7 @@ if( history.pushState ){
 	};
 };
 
-/*
+/**
 *	handles ajaxing for page content or pulling from cache
 *	@param string
 */
@@ -99,18 +98,22 @@ function handle( href ){
 	}
 }
 
-/*
+/**
 *	actual dom manipulation. cache must be set by the time this is called
 *	@param string
 *	@param bool whether to add this url to the cache
 */
 function page( href, push ){
-	$('#main').replaceWith( cache[ href ].html ).hide(); 
-	$('#mainnav').html( cache[ href ].menu );
-	$('title').html( cache[ href ].title );
 	
+
 	if( push )
 		window.history.pushState( cache[ href ].html, 'Title', href );
-		
+	
+	var cached = cache[ href ];
+
+	$('#mainnav').html( cached.menu );
+	$('#main').replaceWith( cached.html ).hide(); 
+	$('title').html( cached.title );
+
 	window.scrollTo( 0, 0 );
 }

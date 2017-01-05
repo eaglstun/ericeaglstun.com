@@ -16,7 +16,7 @@ get_header(); ?>
 	<form id="contact" action="<?= secure_permalink(); ?>#form-message" method="post">
 		<img class="size-medium wp-image-27" title="" src="/wp-content/uploads/2011/08/278690_10150236762477636_509782635_7585978_1893854_o-300x200.jpg" alt="" width="300" height="200" />
 		
-		<p>contact me</p>
+		<p>contact</p>
 		<?= flash( 'post_message' ); ?>
 		
 		<label>your name:</label><input type="text" name="contact_name" value="<?= flash( 'contact_name' ); ?>"/><br/>

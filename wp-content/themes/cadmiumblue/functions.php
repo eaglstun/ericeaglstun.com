@@ -1,8 +1,11 @@
 <?
 
 if( !defined('VERSION') )
-	define( 'VERSION', '1452274595' );
+	define( 'VERSION', '1483591332' );
 
+/**
+*
+*/
 function cad_title(){
 	$title = get_bloginfo( 'name', 'display' );
 	$title .= wp_title( '|', false, 'left' );
@@ -15,7 +18,7 @@ function cad_title(){
 	return $title;
 }
 
-/*
+/**
 *	@param array
 */
 function contact_form( $data ){
@@ -40,7 +43,7 @@ function contact_form( $data ){
 	}
 }
 
-/*
+/**
 *	set a flash message if $message is set
 *	get and erase a flash message if only $key is set
 *	@param string $key
@@ -68,7 +71,7 @@ function flash( $key, $message = null ){
 	}
 }
 
-/*
+/**
 *
 */
 function post_images( $post_id, $per_page = -1 ){
@@ -85,6 +88,9 @@ function post_images( $post_id, $per_page = -1 ){
 	return $images;
 }
 
+/**
+*
+*/
 function secure_permalink( $post_id = NULL ){
 	$url = get_permalink( $post_id );
 	
@@ -94,14 +100,14 @@ function secure_permalink( $post_id = NULL ){
 	return $url;
 }
 
-/*
+/**
 *
 */
 function term_ids( $r ){
 	return (int) $r->term_id;
 }
 
-/*
+/**
 *
 */
 function the_dimensions(){
@@ -109,7 +115,7 @@ function the_dimensions(){
 	echo cadmiumblue::post_meta( $post->ID, 'Dimensions' );
 }
 
-/*
+/**
 *
 */
 function the_medium(){
@@ -117,7 +123,7 @@ function the_medium(){
 	echo cadmiumblue::post_meta( $post->ID, 'Medium' );
 }
 
-/*
+/**
 *
 */
 function the_url(){
@@ -128,7 +134,7 @@ function the_url(){
 		echo '<a href="'.$url.'">'.$url.'</a>';
 }
 
-/*
+/**
 *	filter for `wp_get_object_terms`
 *	prevents `Uncategorized` ( term id 1 ) from showing
 *	@param array of term objects
