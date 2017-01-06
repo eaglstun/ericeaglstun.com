@@ -160,6 +160,7 @@ class cadmiumblue{
 	
 	/**
 	*
+	*	@todo wtf is this shit
 	*	@param int
 	*	@param
 	*	@return mixed

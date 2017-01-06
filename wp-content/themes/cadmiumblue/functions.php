@@ -125,6 +125,20 @@ function the_medium(){
 
 /**
 *
+*	@param string
+*	@return
+*/
+function the_repos( $tag = 'h3' ){
+	global $post;
+	$repos = get_post_meta( $post->ID, 'Repo' );
+
+	foreach( $repos as $repo ){
+		echo sprintf( '<%s><a href="%s">%s</a></%s>', $tag, esc_attr($repo), esc_html($repo), $tag );
+	}
+}
+
+/**
+*
 */
 function the_url(){
 	global $post;

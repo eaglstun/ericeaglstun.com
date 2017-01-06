@@ -19,8 +19,9 @@
 			<h3><? the_medium(); ?></h3>
 			<h3><? the_dimensions(); ?></h3>
 			<h3><? the_url(); ?></h3>
+			<h3><? the_repos(); ?></h3>
 			
-			<p><?= $post->post_content; ?></p>
+			<?php the_content(); ?>
 			
 			<? 
 			$terms = wp_get_object_terms( $post->ID, 
