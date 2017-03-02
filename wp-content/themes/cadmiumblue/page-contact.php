@@ -1,4 +1,4 @@
-<? 
+<?php 
 
 if( isset($_POST['contact_message']) )
 	contact_form( stripslashes_deep($_POST) );
@@ -6,11 +6,11 @@ if( isset($_POST['contact_message']) )
 get_header(); ?>
 	
 	<div id="contact-content">
-	<? while( have_posts() ): ?>
-		<? the_post(); ?>
-		<? the_content(); ?>
-		<? edit_post_link( 'edit', ' ' ); ?>
-	<? endwhile; ?>
+	<?php while( have_posts() ): ?>
+		<?php the_post(); ?>
+		<?php the_content(); ?>
+		<?php edit_post_link( 'edit', ' ' ); ?>
+	<?php endwhile; ?>
 	</div>
 	
 	<form id="contact" action="<?= secure_permalink(); ?>#form-message" method="post">
@@ -27,6 +27,6 @@ get_header(); ?>
 		
 		<input type="submit" name="" value="Send"/>
 	</form>
-<? 
+<?php 
 
 get_footer(); 

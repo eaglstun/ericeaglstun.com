@@ -1,4 +1,4 @@
-<?
+<?php
 /*
 Plugin Name: Cadmium Blue
 Plugin URI:

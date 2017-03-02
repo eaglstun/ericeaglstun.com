@@ -1,4 +1,4 @@
-<?
+<?php
 
 if( !defined('VERSION') )
 	define( 'VERSION', '1483591332' );

@@ -1,7 +1,7 @@
-<? get_header(); ?>
-	<? while( have_posts() ): ?>
-		<? the_post(); ?>
-		<? the_content(); ?>
-		<? /* the_title(); */ edit_post_link( 'edit', ' ' ); ?>
-	<? endwhile; ?>
-<? get_footer(); ?>
+<?php get_header(); ?>
+	<?php while( have_posts() ): ?>
+		<?php the_post(); ?>
+		<?php the_content(); ?>
+		<?php /* the_title(); */ edit_post_link( 'edit', ' ' ); ?>
+	<?php endwhile; ?>
+<?php get_footer(); ?>

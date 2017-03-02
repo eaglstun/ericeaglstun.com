@@ -1,17 +1,17 @@
-<? if( !$wp_query->is_ajax ): ?>
+<?php if( !$wp_query->is_ajax ): ?>
 <!DOCTYPE html>
 <html>
 <head>
-	<link rel="stylesheet" type="text/css" media="all" href="<? bloginfo( 'stylesheet_url' ); ?>?<?= constant('VERSION'); ?>" />
+	<link rel="stylesheet" type="text/css" media="all" href="<?php bloginfo( 'stylesheet_url' ); ?>?<?= constant('VERSION'); ?>" />
 	
-	<link rel="alternate" type="application/rss+xml" title="RSS" href="<? bloginfo( 'rdf_url' ); ?>" />
-	<link rel="alternate" type="application/rss+xml" title="ATOM" href="<? bloginfo( 'atom_url' ); ?>" />
+	<link rel="alternate" type="application/rss+xml" title="RSS" href="<?php bloginfo( 'rdf_url' ); ?>" />
+	<link rel="alternate" type="application/rss+xml" title="ATOM" href="<?php bloginfo( 'atom_url' ); ?>" />
 	
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
 	
 	<title><?= cad_title(); ?></title>
 	
-	<? wp_head(); ?>
+	<?php wp_head(); ?>
 	<script type="text/javascript">
 		var _gaq = _gaq || [];
 		_gaq.push(['_setAccount', 'UA-1160347-3']);
@@ -26,14 +26,14 @@
 	
 </head>
 
-<body <? body_class(); ?>>
+<body <?php body_class(); ?>>
 <div class="wrapper">
 	
 	<ul id="mainnav">
-		<h1><a href="/"><? bloginfo( 'name' ); ?></a></h1>
+		<h1><a href="/"><?php bloginfo( 'name' ); ?></a></h1>
 		<?= $main_nav; ?>
 	</ul>
-<? endif; ?>
+<?php endif; ?>
 	
 	<div id="main">
 		
