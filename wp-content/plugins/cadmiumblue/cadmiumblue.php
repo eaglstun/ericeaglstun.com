@@ -64,7 +64,7 @@ class cadmiumblue{
 	*	@param WP_Query
 	*	@return array
 	*/
-	static public function the_posts( array $posts, WP_Query &$wp_query ){
+	static public function the_posts( array $posts, WP_Query $wp_query ){
 		if( !isset($wp_query->post) && count($wp_query->posts) )
 			$wp_query->post = $wp_query->posts[0];
 		
@@ -240,7 +240,7 @@ class cadmiumblue{
 	*	@param string
 	*	@return string
 	*/
-	public static function posts_request( $sql, &$wp_query ){
+	public static function posts_request( $sql, $wp_query ){
 		//dbug( $sql, '$sql', 'post_request' );
 		
 		return $sql;
