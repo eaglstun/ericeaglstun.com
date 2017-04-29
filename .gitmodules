@@ -1,0 +1,3 @@
+[submodule "wp-content/plugins/admin-ajax-dot-php-no-thank-you"]
+	path = wp-content/plugins/admin-ajax-dot-php-no-thank-you
+	url = https://github.com/pinecone-dot-website/admin-ajax-dot-php-no-thank-you.git
