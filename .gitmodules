@@ -1,3 +1,6 @@
 [submodule "wp-content/plugins/admin-ajax-dot-php-no-thank-you"]
 	path = wp-content/plugins/admin-ajax-dot-php-no-thank-you
 	url = https://github.com/pinecone-dot-website/admin-ajax-dot-php-no-thank-you.git
+[submodule "wp-content/plugins/taxonomy-taxi"]
+	path = wp-content/plugins/taxonomy-taxi
+	url = https://github.com/pinecone-dot-website/taxonomy-taxi.git
