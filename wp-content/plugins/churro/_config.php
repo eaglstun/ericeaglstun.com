@@ -1,4 +1,4 @@
-<?
+<?php
 
 // Version: 0.421
 // @TODO make sure this file does not get overwritten on churro upgrade :-(

@@ -87,7 +87,7 @@ Because I cant write code without it
 
 = Debugging =
 Call with up to three arguments:
-`<?
+`<?php
 	// output a variable
 	dbug( $var );		
 	
@@ -102,7 +102,7 @@ or use `ddbug` to dbug and die.
 
 = Error Logging =
 Call with up to three arguments:
-`<?
+`<?php
 	// log a variable
 	dlog( $val );
 	

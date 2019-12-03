@@ -1,4 +1,4 @@
-<?
+<?php
 /*
 Plugin Name: dbug
 Plugin URI: http://www.findsubstance.com

@@ -1,4 +1,5 @@
-<?
+<?php
+
 class Hotdogshop_Churro extends Churro{
 	const APPAPIKEY = '48e94ddfc2be4fdda0e980c92343aa1e';
 	const APPSECRET = '2ea35771a05b929e990399970f537085';

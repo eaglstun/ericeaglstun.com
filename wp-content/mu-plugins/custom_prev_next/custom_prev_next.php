@@ -1,4 +1,4 @@
-<?
+<?php
 /*
 Plugin Name: Custom Prev Next
 Plugin URI:

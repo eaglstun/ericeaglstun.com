@@ -1,4 +1,4 @@
-<?
+<?php
 /*
 Plugin Name: Wordpress Churro
 Plugin URI: http://wordpress.org/extend/plugins/churro/

@@ -1,4 +1,4 @@
-<? if( !$wp_query->is_ajax ): ?>
+<?php if( !$wp_query->is_ajax ): ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -7,7 +7,7 @@
 	<link rel="alternate" type="application/rss+xml" title="RSS" href="<? bloginfo( 'rdf_url' ); ?>" />
 	<link rel="alternate" type="application/rss+xml" title="ATOM" href="<? bloginfo( 'atom_url' ); ?>" />
 	
-	<title><?
+	<title><?php
 	
 	bloginfo( 'name' );
 	
@@ -19,7 +19,7 @@
 		echo " | $site_description";
 	?></title>
 	
-	<? wp_head(); ?>
+	<?php wp_head(); ?>
 	<script type="text/javascript">
 		var _gaq = _gaq || [];
 		_gaq.push(['_setAccount', 'UA-1160347-3']);

@@ -1,4 +1,4 @@
-<?
+<?php
 
 // Version: 0.42
 // @TODO create plugins/churro-controllers on activation and move this file there.
