@@ -36,7 +36,7 @@ class ITSEC_Module_Settings_Page {
 	 * @access protected
 	 * @var string
 	 */
-	protected $type = 'recommended'; // "additional" or "recommended"
+	protected $type = 'recommended'; // "advanced" or "recommended"
 
 	/**
 	 * Whether the settings require resaving after activation in order to fully-activate the module.
@@ -94,6 +94,13 @@ class ITSEC_Module_Settings_Page {
 	 */
 	protected $information_only = false;
 
+	/**
+	 * Set the module status to 'warning' to signal to the user it needs attention.
+	 *
+	 * @var string
+	 */
+	protected $status = '';
+
 
 	/**
 	 * Constructor.
@@ -120,7 +127,7 @@ class ITSEC_Module_Settings_Page {
 	 * @return mixed Property.
 	 */
 	public function __get( $name ) {
-		if ( in_array( $name, array( 'id', 'title', 'description', 'type', 'pro', 'can_save', 'redraw_on_save', 'upsell', 'upsell_url', 'information_only' ) ) ) {
+		if ( in_array( $name, array( 'id', 'title', 'description', 'type', 'pro', 'can_save', 'redraw_on_save', 'upsell', 'upsell_url', 'information_only', 'status' ) ) ) {
 			return $this->$name;
 		}
 
@@ -183,14 +190,25 @@ class ITSEC_Module_Settings_Page {
 	 *
 	 * @access public
 	 *
-	 * @param object $form ITSEC_Form object used to create inputs.
+	 * @param ITSEC_Form $form ITSEC_Form object used to create inputs.
 	 */
 	public function render( $form ) {
+
+		$messages = ITSEC_Lib_Remote_Messages::get_messages_for_placement( array( 'module' => $this->id ) );
 
 ?>
 	<div class="itsec-settings-module-description">
 		<?php $this->render_description( $form ); ?>
 	</div>
+	<?php if ( $messages ) : ?>
+		<div class="itsec-settings-module-service-status">
+			<?php foreach ( $messages as $message ): ?>
+				<div class="notice notice-alt notice-<?php echo esc_attr( $message['type'] ); ?> below-h2">
+					<p><?php echo $message['message']; ?></p>
+				</div>
+			<?php endforeach; ?>
+		</div>
+	<?php endif; ?>
 	<div class="itsec-settings-module-settings">
 		<?php $this->render_settings( $form ); ?>
 	</div>
@@ -224,7 +242,7 @@ class ITSEC_Module_Settings_Page {
 	 *
 	 * @access protected
 	 *
-	 * @param object $form ITSEC_Form object used to create inputs.
+	 * @param ITSEC_Form $form ITSEC_Form object used to create inputs.
 	 */
 	protected function render_settings( $form ) {
 

@@ -70,7 +70,17 @@ final class ITSEC_WordPress_Tweaks {
 
 		$this->settings = ITSEC_Modules::get_settings( 'wordpress-tweaks' );
 
-		add_action( 'wp_print_scripts', array( $this, 'store_jquery_version' ) );
+
+		// Functional code for the valid_user_login_type setting.
+		if ( 'email' === $this->settings['valid_user_login_type'] ) {
+			add_action( 'login_init', array( $this, 'add_gettext_filter' ) );
+			add_filter( 'authenticate', array( $this, 'add_gettext_filter' ), 0 );
+			remove_filter( 'authenticate', 'wp_authenticate_username_password', 20 );
+		} else if ( 'username' === $this->settings['valid_user_login_type'] ) {
+			add_action( 'login_init', array( $this, 'add_gettext_filter' ) );
+			add_filter( 'authenticate', array( $this, 'add_gettext_filter' ), 0 );
+			remove_filter( 'authenticate', 'wp_authenticate_email_password', 20 );
+		}
 
 		// Functional code for the allow_xmlrpc_multiauth setting.
 		if ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST && ! $this->settings['allow_xmlrpc_multiauth'] ) {
@@ -91,15 +101,11 @@ final class ITSEC_WordPress_Tweaks {
 		if ( 2 == $this->settings['disable_xmlrpc'] ) {
 			add_filter( 'xmlrpc_enabled', '__return_null' );
 			add_filter( 'bloginfo_url', array( $this, 'remove_pingback_url' ), 10, 2 );
-		} else if ( 1 == $this->settings['disable_xmlrpc'] ) {
+		} else if ( 1 == $this->settings['disable_xmlrpc'] ) { // Disable pingbacks
 			add_filter( 'xmlrpc_methods', array( $this, 'xmlrpc_methods' ) );
 		}
 
 		add_filter( 'rest_dispatch_request', array( $this, 'filter_rest_dispatch_request' ), 10, 4 );
-
-		if ( $this->settings['safe_jquery'] ) {
-			add_action( 'wp_enqueue_scripts', array( $this, 'current_jquery' ) );
-		}
 
 		//Process remove login errors
 		if ( $this->settings['login_errors'] ) {
@@ -122,12 +128,126 @@ final class ITSEC_WordPress_Tweaks {
 		}
 	}
 
-	public function filter_rest_dispatch_request( $result, $request, $route_schema, $handler ) {
+	public function deinit() {
+		$this->remove_config_hooks();
+
+		// Functional code for the valid_user_login_type setting.
+		if ( 'email' === $this->settings['valid_user_login_type'] ) {
+			remove_action( 'login_init', array( $this, 'add_gettext_filter' ) );
+			remove_filter( 'authenticate', array( $this, 'add_gettext_filter' ), 0 );
+			add_filter( 'authenticate', 'wp_authenticate_username_password', 20 );
+		} else if ( 'username' === $this->settings['valid_user_login_type'] ) {
+			remove_action( 'login_init', array( $this, 'add_gettext_filter' ) );
+			remove_filter( 'authenticate', array( $this, 'add_gettext_filter' ), 0 );
+			add_filter( 'authenticate', 'wp_authenticate_email_password', 20 );
+		}
+
+		// Functional code for the allow_xmlrpc_multiauth setting.
+		if ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST && ! $this->settings['allow_xmlrpc_multiauth'] ) {
+			remove_filter( 'authenticate', array( $this, 'block_multiauth_attempts' ), 0 );
+		}
+
+		//remove wlmanifest link if turned on
+		if ( $this->settings['wlwmanifest_header'] ) {
+			add_action( 'wp_head', 'wlwmanifest_link' );
+		}
+
+		//remove rsd link from header if turned on
+		if ( $this->settings['edituri_header'] ) {
+			add_action( 'wp_head', 'rsd_link' );
+		}
+
+		//Disable XML-RPC
+		if ( 2 == $this->settings['disable_xmlrpc'] ) {
+			remove_filter( 'xmlrpc_enabled', '__return_null' );
+			remove_filter( 'bloginfo_url', array( $this, 'remove_pingback_url' ), 10 );
+		} else if ( 1 == $this->settings['disable_xmlrpc'] ) { // Disable pingbacks
+			remove_filter( 'xmlrpc_methods', array( $this, 'xmlrpc_methods' ) );
+		}
+
+		remove_filter( 'rest_dispatch_request', array( $this, 'filter_rest_dispatch_request' ), 10 );
+
+		//Process remove login errors
+		if ( $this->settings['login_errors'] ) {
+			remove_filter( 'login_errors', '__return_null' );
+		}
+
+		//Process require unique nicename
+		if ( $this->settings['force_unique_nicename'] ) {
+			remove_action( 'user_profile_update_errors', array( $this, 'force_unique_nicename' ), 10 );
+		}
+
+		//Process remove extra author archives
+		if ( $this->settings['disable_unused_author_pages'] ) {
+			remove_action( 'template_redirect', array( $this, 'disable_unused_author_pages' ) );
+		}
+
+		if ( $this->settings['block_tabnapping'] ) {
+			remove_action( 'wp_enqueue_scripts', array( $this, 'add_block_tabnapping_script' ) );
+			remove_action( 'admin_enqueue_scripts', array( $this, 'add_block_tabnapping_script' ) );
+		}
+
+		remove_filter( 'rest_request_after_callbacks', array( $this, 'filter_taxonomies_response' ), 10, 3 );
+	}
+
+	/**
+	 * Add filter for gettext to change text for the valid_user_login_type setting changes.
+	 *
+	 * @return null
+	 */
+	public function add_gettext_filter() {
+		if ( ! has_filter( 'gettext', array( $this, 'filter_gettext' ) ) ) {
+			add_filter( 'gettext', array( $this, 'filter_gettext' ), 20, 3 );
+		}
+	}
+
+	/**
+	 * Filter text for the valid_user_login_type setting changes.
+	 *
+	 * @param string $translation  Translated text.
+	 * @param string $text         Text to translate.
+	 * @param string $domain       Text domain. Unique identifier for retrieving translated strings.
+	 *
+	 * @return string
+	 */
+	public function filter_gettext( $translation, $text, $domain ) {
+		if ( 'default' !== $domain ) {
+			return $translation;
+		}
+
+		if ( 'Username or Email Address' === $text ) {
+			if ( 'email' === $this->settings['valid_user_login_type'] ) {
+				return esc_html__( 'Email Address', 'better-wp-security' );
+			} else if ( 'username' === $this->settings['valid_user_login_type'] ) {
+				return esc_html__( 'Username', 'better-wp-security' );
+			}
+		} else if ( '<strong>ERROR</strong>: Invalid username, email address or incorrect password.' === $text ) {
+			if ( 'email' === $this->settings['valid_user_login_type'] ) {
+				return __( '<strong>ERROR</strong>: Invalid email address or incorrect password.', 'better-wp-security' );
+			} else if ( 'username' === $this->settings['valid_user_login_type'] ) {
+				return __( '<strong>ERROR</strong>: Invalid username or incorrect password.', 'better-wp-security' );
+			}
+		}
+
+		return $translation;
+	}
+
+	/**
+	 * Require capabilities for reading from WordPress object routes.
+	 *
+	 * @param null|WP_REST_Response|WP_Error $result
+	 * @param WP_REST_Request                $request
+	 * @param string                         $route_regex
+	 * @param array                          $handler
+	 *
+	 * @return WP_Error
+	 */
+	public function filter_rest_dispatch_request( $result, $request, $route_regex, $handler ) {
 		if ( in_array( $this->settings['rest_api'], array( 'enable', 'default-access' ) ) ) {
 			return $result;
 		}
 
-		$route = $request->get_route();
+		$route = strtolower( $request->get_route() );
 		$route_parts = explode( '/', trim( $route, '/' ) );
 
 		if ( 'wp' !== $route_parts[0] ) {
@@ -145,13 +265,27 @@ final class ITSEC_WordPress_Tweaks {
 			return $result;
 		}
 
+		if ( function_exists( 'rest_authorization_required_code' ) ) {
+			$code = rest_authorization_required_code();
+		} else {
+			$code = is_user_logged_in() ? 403 : 401;
+		}
+
+		$error = new WP_Error( 'itsec_rest_api_access_restricted', __( 'You do not have sufficient permission to access this endpoint. Access to REST API requests is restricted by iThemes Security settings.', 'better-wp-security' ), array(
+			'status' => $code,
+		) );
+
 		// Each of the following endpoints can be restricted based on a simple capability check.
 		$endpoint_caps = array(
 			'comments'   => 'moderate_comments',
 			'statuses'   => 'edit_posts',
-			'taxonomies' => 'edit_terms',
 			'types'      => 'edit_posts',
 		);
+
+		if ( version_compare( $GLOBALS['wp_version'], '4.7.0', '<' ) ) {
+			// We need the request_after_callbacks filter to perform this blocking. So fallback to a more general edit_posts capability when this hook isn't available.
+			$endpoint_caps['taxonomies'] = 'edit_posts';
+		}
 
 		foreach ( $endpoint_caps as $endpoint => $cap ) {
 			if ( $endpoint === $route_parts[2] ) {
@@ -159,8 +293,14 @@ final class ITSEC_WordPress_Tweaks {
 					return $result;
 				}
 
-				return new WP_Error( 'itsec_rest_api_access_restricted', __( 'You do not have sufficient permission to access this endpoint. Access to REST API requests is restricted by iThemes Security settings.', 'better-wp-security' ) );
+				return $error;
 			}
+		}
+
+		if ( 'taxonomies' === $route_parts[2] ) {
+			add_filter( 'rest_request_after_callbacks', array( $this, 'filter_taxonomies_response' ), 10, 3 );
+
+			return $result;
 		}
 
 		if ( 'users' === $route_parts[2] ) {
@@ -174,7 +314,7 @@ final class ITSEC_WordPress_Tweaks {
 				return $result;
 			}
 
-			return new WP_Error( 'itsec_rest_api_access_restricted', __( 'You do not have sufficient permission to access this endpoint. Access to REST API requests is restricted by iThemes Security settings.', 'better-wp-security' ) );
+			return $error;
 		}
 
 
@@ -201,7 +341,7 @@ final class ITSEC_WordPress_Tweaks {
 					if ( current_user_can( $taxonomy->cap->edit_terms ) ) {
 						return $result;
 					} else {
-						return new WP_Error( 'itsec_rest_api_access_restricted', __( 'You do not have sufficient permission to access this endpoint. Access to REST API requests is restricted by iThemes Security settings.', 'better-wp-security' ) );
+						return $error;
 					}
 				}
 			}
@@ -223,7 +363,7 @@ final class ITSEC_WordPress_Tweaks {
 					if ( current_user_can( $post_type->cap->edit_posts ) ) {
 						return $result;
 					} else {
-						return new WP_Error( 'itsec_rest_api_access_restricted', __( 'You do not have sufficient permission to access this endpoint. Access to REST API requests is restricted by iThemes Security settings.', 'better-wp-security' ) );
+						return $error;
 					}
 				}
 			}
@@ -236,12 +376,89 @@ final class ITSEC_WordPress_Tweaks {
 		return $result;
 	}
 
+	/**
+	 * Filter the taxonomies response to exclude taxonomies the user does not have edit permission for.
+	 *
+	 * @param WP_REST_Response|WP_Error $response
+	 * @param array                     $handler
+	 * @param WP_REST_Request           $request
+	 *
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function filter_taxonomies_response( $response, $handler, $request ) {
+
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
+
+		$route       = strtolower( $request->get_route() );
+		$route_parts = explode( '/', trim( $route, '/' ) );
+
+		if ( 'wp' !== $route_parts[0] || ! isset( $route_parts[2] ) || 'taxonomies' !== $route_parts[2] ) {
+			return $response;
+		}
+
+		if ( function_exists( 'rest_authorization_required_code' ) ) {
+			$code = rest_authorization_required_code();
+		} else {
+			$code = is_user_logged_in() ? 403 : 401;
+		}
+
+		$error = new WP_Error( 'itsec_rest_api_access_restricted', __( 'You do not have sufficient permission to access this endpoint. Access to REST API requests is restricted by iThemes Security settings.', 'better-wp-security' ), array(
+			'status' => $code,
+		) );
+
+		$data = $response->get_data();
+
+		if ( isset( $route_parts[3] ) ) {
+			if ( ! $taxonomy = get_taxonomy( $route_parts[3] ) ) {
+				return $response;
+			}
+
+			if ( ! current_user_can( $taxonomy->cap->assign_terms ) ) {
+				return $error;
+			}
+
+			return $response;
+		}
+
+		foreach ( $data as $i => $taxonomy_data ) {
+			if ( ! isset( $taxonomy_data['slug'] ) ) {
+				continue;
+			}
+
+			if ( ! $taxonomy = get_taxonomy( $taxonomy_data['slug'] ) ) {
+				continue;
+			}
+
+			if ( ! current_user_can( $taxonomy->cap->assign_terms ) ) {
+				unset( $data[ $i ] );
+			}
+		}
+
+		if ( ! $data ) {
+			return $error;
+		}
+
+		$response->set_data( $data );
+
+		return $response;
+	}
 
 	public function add_block_tabnapping_script() {
 		wp_enqueue_script( 'blankshield', plugins_url( 'js/blankshield/blankshield.min.js', __FILE__ ), array(), ITSEC_Core::get_plugin_build(), true );
-		wp_enqueue_script( 'itsec-wt-block-tabnapping', plugins_url( 'js/block-tabnapping.js', __FILE__ ), array( 'blankshield' ), ITSEC_Core::get_plugin_build(), true );
+		wp_enqueue_script( 'itsec-wt-block-tabnapping', plugins_url( 'js/block-tabnapping.min.js', __FILE__ ), array( 'blankshield' ), ITSEC_Core::get_plugin_build(), true );
 	}
 
+	/**
+	 * Prevent an attacker from trying multiple login credentials in a single XML-RPC request.
+	 *
+	 * @param WP_User|WP_Error|null $filter_val
+	 * @param string                $username
+	 * @param string                $password
+	 *
+	 * @return null|\WP_User|\WP_Error
+	 */
 	public function block_multiauth_attempts( $filter_val, $username, $password ) {
 		if ( empty( $this->first_xmlrpc_credentials ) ) {
 			$this->first_xmlrpc_credentials = array(
@@ -259,25 +476,6 @@ final class ITSEC_WordPress_Tweaks {
 		status_header( 405 );
 		header( 'Content-Type: text/plain' );
 		die( __( 'XML-RPC services are disabled on this site.' ) );
-	}
-
-	public function current_jquery() {
-
-		global $itsec_is_old_admin;
-
-		if ( ! is_admin() && ! $itsec_is_old_admin ) {
-
-			wp_deregister_script( 'jquery' );
-			wp_deregister_script( 'jquery-core' );
-
-			wp_register_script( 'jquery', false, array( 'jquery-core', 'jquery-migrate' ), '1.11.0' );
-			wp_register_script( 'jquery-core', '/' . WPINC . '/js/jquery/jquery.js', false, '1.11.0' );
-
-			wp_enqueue_script( 'jquery' );
-			wp_enqueue_script( 'jquery-core' );
-
-		}
-
 	}
 
 	/**
@@ -300,9 +498,15 @@ final class ITSEC_WordPress_Tweaks {
 	}
 
 	/**
-	 * Requires a unique nicename on profile update or activate.
+	 * Requires a user's nicename to be distinct from their username.
+	 *
+	 * This helps to prevent username leaking.
 	 *
 	 * @since 4.0
+	 *
+	 * @param \WP_Error $errors
+	 * @param bool      $update
+	 * @param \WP_User  $user
 	 *
 	 * @return void
 	 */
@@ -336,22 +540,6 @@ final class ITSEC_WordPress_Tweaks {
 
 		}
 
-	}
-
-	/**
-	 * Gets the version of jQuery enqueued
-	 */
-	function store_jquery_version() {
-		global $wp_scripts;
-
-		if ( ( is_home() || is_front_page() ) && is_user_logged_in() ) {
-			$stored_jquery_version = ITSEC_Modules::get_setting( 'wordpress-tweaks', 'jquery_version' );
-			$current_jquery_version = $wp_scripts->registered['jquery']->ver;
-
-			if ( $current_jquery_version !== $stored_jquery_version ) {
-				ITSEC_Modules::set_setting( 'wordpress-tweaks', 'jquery_version', $current_jquery_version );
-			}
-		}
 	}
 
 	/**
