@@ -2,12 +2,14 @@
 
 namespace aitchref;
 
-if( is_admin() )
-	require __DIR__.'/admin.php';
+if (file_exists(__DIR__.'/vendor/autoload.php')) {
+    require __DIR__.'/vendor/autoload.php';
+}
 
-require __DIR__.'/lib/class-aitchref.php';
-require __DIR__.'/functions.php';
-require __DIR__.'/theme.php';
+call_user_func( function () {
+    $aitch = AitchRef::instance();
 
-AitchRef::setup();
-
+    if (is_admin()) {
+        new Admin($aitch);
+    }
+});

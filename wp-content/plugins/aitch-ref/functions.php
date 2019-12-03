@@ -1,36 +1,29 @@
-<?php 
+<?php
 
 namespace aitchref;
 
-// MU wrappers
-
 /**
-*
-*	@param
-*	@return
+*   render a page into wherever
+*   (only used in admin screen)
+*   @param string
+*   @param object|array
+*   @return
 */
-function delete_option( $key ){
-	global $blog_id;
-	return is_multisite() ? \delete_blog_option( $blog_id, $key ) : \delete_option( $key );
+function render($filename, $vars = [])
+{
+    $template = __DIR__.'/views/'.$filename.'.php';
+    if (file_exists($template)) {
+        extract( (array) $vars, EXTR_SKIP );
+        include $template;
+    }
 }
 
 /**
 *
-*	@param
-*	@return
+*   @return string
 */
-function get_option( $key ){
-	global $blog_id;
-	return is_multisite() ? \get_blog_option( $blog_id, $key ) : \get_option( $key );
-}
-
-/**
-*
-*	@param
-*	@param
-*	@return
-*/
-function update_option( $key, $val ){
-	global $blog_id;
-	return is_multisite() ? \update_blog_option( $blog_id, $key, $val ) : \update_option( $key, $val );
+function version()
+{
+    $data = get_plugin_data( __DIR__.'/_plugin.php' );
+    return $data['Version'];
 }
