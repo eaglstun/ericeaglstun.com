@@ -64,7 +64,7 @@ if( history.pushState ){
 	
 	// handle back & forward browser events
 	window.onpopstate = function(e){
-		href = e.currentTarget.location.href;
+		var href = e.currentTarget.location.href;
 	
 		if( cache[ href ] ){
 			page( href, false );
