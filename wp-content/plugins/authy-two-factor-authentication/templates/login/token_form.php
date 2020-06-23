@@ -4,7 +4,7 @@
   <body class='login wp-core-ui'>
     <div id="login">
       <h1>
-        <a href="http://wordpress.org/" title="Powered by WordPress"><?php echo get_bloginfo( 'name' ); ?></a>
+        <a href="https://wordpress.org/" title="Powered by WordPress"><?php echo get_bloginfo( 'name' ); ?></a>
       </h1>
       <h3 style="text-align: center; margin-bottom:10px;">Authy Two-Factor Authentication</h3>
       <?php if( $is_onetouch): ?>

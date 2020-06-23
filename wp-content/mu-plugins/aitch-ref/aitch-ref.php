@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: aitch-ref!
-Plugin URI: http://wordpress.org/extend/plugins/aitch-ref/
+Plugin URI: https://wordpress.org/extend/plugins/aitch-ref/
 Description: href junk. Requires PHP >= 5.2 and Wordpress >= 3.0
 Version: 0.85
 Author: Eric Eaglstun
@@ -52,7 +52,7 @@ class AitchRef{
 		add_filter( 'url', 'AitchRef::_site_url' );
 		add_filter( 'wp_list_pages', 'AitchRef::_site_url' );
 		
-		// these need to return back with leading http://
+		// these need to return back with leading https://
 		add_filter( 'admin_url', 'AitchRef::_site_url_absolute' );
 		add_filter( 'get_permalink', 'AitchRef::_site_url_absolute' ); 
 		add_filter( 'home_url', 'AitchRef::_site_url_absolute' );

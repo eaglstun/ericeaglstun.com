@@ -2,7 +2,7 @@
   <?php include AUTHY_TEMPLATE_PATH . 'header.php'; ?>
   <body class='login wp-core-ui'>
     <div id="authy-verify">
-      <h1><a href="http://wordpress.org/" title="Powered by WordPress"><?php echo get_bloginfo( 'name' ); ?></a></h1>
+      <h1><a href="https://wordpress.org/" title="Powered by WordPress"><?php echo get_bloginfo( 'name' ); ?></a></h1>
       <?php if ( !empty( $errors ) ): ?>
           <div id="login_error"><strong><?php echo esc_attr_e( 'ERROR:', 'authy' ); ?> </strong><?php echo esc_attr_e( $errors, 'authy' ); ?></div>
       <?php endif; ?>

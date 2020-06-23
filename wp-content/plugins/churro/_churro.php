@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: Wordpress Churro
-Plugin URI: http://wordpress.org/extend/plugins/churro/
+Plugin URI: https://wordpress.org/extend/plugins/churro/
 Description: Base functions and bootstrap for Wordpress Churro framework. Requires PHP 5.2
 Version: 0.421
 Author: Eric Eaglstun

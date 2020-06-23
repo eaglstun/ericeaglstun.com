@@ -1,7 +1,7 @@
 <?php
 /* 
 WPDB Cache Money
-http://wordpress.org/extend/plugins/wpdb-cache-money/
+https://wordpress.org/extend/plugins/wpdb-cache-money/
 Version: 0.53
 
 $_GET options for logged in admin 

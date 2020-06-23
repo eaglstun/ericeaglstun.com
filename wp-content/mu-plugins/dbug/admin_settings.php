@@ -56,5 +56,5 @@
 	</form>
 	
 	<marquee direction="right"><img src="<?= $path; ?>bug.png"/></marquee>
-	<a class="photo" href="http://www.flickr.com/photos/jruud/186673543/">photo by jrundruud</a>
+	<a class="photo" href="https://www.flickr.com/photos/jruud/186673543/">photo by jrundruud</a>
 </div>

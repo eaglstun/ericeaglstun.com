@@ -14,7 +14,7 @@
 	<form method="post">
 		<textarea name="urls" cols="60" style="background-image:url(<?php echo $path; ?>/ref.jpg);background-repeat:no-repeat;background-position:bottom right; height:377px"><?php echo $urls; ?></textarea>
 		
-		<a href="http://www.flickr.com/photos/avinashkunnath/2402114514/in/photostream/" style="font-size:.6em">photo by Avinash Kunnath</a>
+		<a href="https://www.flickr.com/photos/avinashkunnath/2402114514/in/photostream/" style="font-size:.6em">photo by Avinash Kunnath</a>
 		
 		<div>
 			<input type="submit" value="Update"/>

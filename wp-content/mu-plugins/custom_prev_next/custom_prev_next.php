@@ -5,7 +5,7 @@ Plugin URI:
 Description: Allows next_post_link() and previous_post_link() to use the custom taxonomy of the post
 Version: .9
 Author: Eric Eaglstun
-Author URI: http://ericeaglstun.com
+Author URI: https://ericeaglstun.com
 */
 
 class CustomPrevNext{
