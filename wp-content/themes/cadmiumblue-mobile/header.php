@@ -40,7 +40,7 @@
 	<h1><a href="/"><? bloginfo( 'name' ); ?></a></h1>
 	
 	<ul id="mainnav">
-		<?= main_nav(); ?>
+		<?php echo main_nav(); ?>
 	</ul>
 <? endif; ?>
 	<div id="main">

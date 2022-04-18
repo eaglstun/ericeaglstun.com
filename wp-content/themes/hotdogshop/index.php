@@ -1,4 +1,4 @@
-<?= $this->Render('header' ); ?>
+<?php echo $this->Render('header' ); ?>
 	<? switch( $state ): 
 		 case 'yes': ?>
 		<img src="https://www.ericeaglstun.com/wp-content/uploads/hotdogshop/hotdog-good.jpg"/>
@@ -18,4 +18,4 @@
 				<button type="submit" name="doeslike" value="no">No</button>
 			</form>
 	<? endswitch; ?>
-<?= $this->Render('footer' ); ?>
+<?php echo $this->Render('footer' ); ?>
