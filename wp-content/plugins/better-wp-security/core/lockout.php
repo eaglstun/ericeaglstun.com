@@ -76,7 +76,6 @@ final class ITSEC_Lockout {
 	}
 
 	public function run() {
-		add_action( 'itsec_scheduler_register_events', array( $this, 'register_events' ) );
 		add_action( 'itsec_scheduled_purge-lockouts', array( $this, 'purge_lockouts' ) );
 
 		//Check for host lockouts
@@ -86,7 +85,7 @@ final class ITSEC_Lockout {
 		add_filter( 'authenticate', array( $this, 'check_authenticate_lockout' ), 30 );
 
 		// Updated temp whitelist to ensure that admin users are automatically added.
-		if ( ! defined( 'ITSEC_DISABLE_TEMP_WHITELIST' ) || ! ITSEC_DISABLE_TEMP_WHITELIST ) {
+		if ( $this->is_temp_authorization_enabled() ) {
 			add_action( 'init', array( $this, 'update_temp_whitelist' ), 0 );
 		}
 
@@ -96,17 +95,10 @@ final class ITSEC_Lockout {
 		add_action( 'ithemes_sync_register_verbs', array( $this, 'register_sync_verbs' ) );
 		add_filter( 'itsec-filter-itsec-get-everything-verbs', array( $this, 'register_sync_get_everything_verbs' ) );
 
-		add_action( 'itsec-settings-page-init', array( $this, 'init_settings_page' ) );
-		add_action( 'itsec-logs-page-init', array( $this, 'init_settings_page' ) );
-
 		add_filter( 'itsec_notifications', array( $this, 'register_notification' ) );
 		add_filter( 'itsec_lockout_notification_strings', array( $this, 'notification_strings' ) );
 
 		add_filter( 'itsec_logs_prepare_lockout_entry_for_list_display', array( $this, 'filter_entry_for_list_display' ), 10, 3 );
-	}
-
-	public function init_settings_page() {
-		require_once( dirname( __FILE__ ) . '/sidebar-widget-active-lockouts.php' );
 	}
 
 	/**
@@ -142,7 +134,7 @@ final class ITSEC_Lockout {
 
 		$host = ITSEC_Lib::get_ip();
 
-		if ( ITSEC_Lib::is_ip_blacklisted() ) {
+		if ( ITSEC_Lib::is_ip_banned() ) {
 			$this->execute_lock( new Execute_Lock\Host_Context( new Configurable( 'blacklist' ), $host ) );
 		}
 
@@ -582,7 +574,7 @@ final class ITSEC_Lockout {
 				if ( $whitelisted ) {
 					ITSEC_Log::add_notice( 'lockout', 'whitelisted-host-triggered-blacklist', array_merge( $log_data, compact( 'blacklist_period', 'blacklist_count', 'host_count' ) ) );
 				} else {
-					$this->blacklist_ip( $host );
+					$this->blacklist_ip( $host, $context );
 					ITSEC_Log::add_action( 'lockout', 'host-triggered-blacklist', array_merge( $log_data, compact( 'blacklist_period', 'blacklist_count', 'host_count' ) ) );
 				}
 			}
@@ -795,14 +787,20 @@ final class ITSEC_Lockout {
 			$message = apply_filters( "itsec_{$slug}_lockout_message", $message, $context );
 		}
 
+		wp_clear_auth_cookie();
+
 		$current_user = wp_get_current_user();
 
-		if ( is_object( $current_user ) && isset( $current_user->ID ) ) {
+		if ( $current_user instanceof WP_User && $current_user->exists() ) {
 			wp_logout();
 		}
 
 		@header( 'HTTP/1.0 403 Forbidden' );
 		ITSEC_Lib::no_cache();
+
+		if ( ITSEC_Lib::is_wp_version_at_least( '5.7' ) ) {
+			add_filter( 'wp_robots', 'wp_robots_sensitive_page' );
+		}
 
 		$actions = apply_filters( 'itsec_lockout_action_links', array(), $context );
 
@@ -825,33 +823,9 @@ final class ITSEC_Lockout {
 	 * @return string the description of settings.
 	 */
 	public function get_lockout_description() {
-		$global_settings_url = add_query_arg( array( 'module' => 'global' ), ITSEC_Core::get_settings_page_url() ) . '#itsec-global-blacklist';
-		// If the user is currently viewing "all" then let them keep viewing all
-		if ( ! empty( $_GET['module_type'] ) && 'all' === $_GET['module_type'] ) {
-			$global_settings_url = add_query_arg( array( 'module_type', 'all' ), $global_settings_url );
-		}
+		_deprecated_function( __METHOD__, '7.0.0' );
 
-		$description = '<h4>' . __( 'About Lockouts', 'better-wp-security' ) . '</h4>';
-		$description .= '<p>';
-		$description .= sprintf( __( 'Your lockout settings can be configured in <a href="%s" data-module-link="global">Global Settings</a>.', 'better-wp-security' ), esc_url( $global_settings_url ) );
-		$description .= '<br />';
-		$description .= __( 'Your current settings are configured as follows:', 'better-wp-security' );
-		$description .= '<ul><li>';
-		$description .= sprintf( __( '<strong>Permanently ban:</strong> %s', 'better-wp-security' ), ITSEC_Modules::get_setting( 'global', 'blacklist' ) === true ? __( 'yes', 'better-wp-security' ) : __( 'no', 'better-wp-security' ) );
-		$description .= '</li><li>';
-		$description .= sprintf( __( '<strong>Number of lockouts before permanent ban:</strong> %s', 'better-wp-security' ), ITSEC_Modules::get_setting( 'global', 'blacklist_count' ) );
-		$description .= '</li><li>';
-		$description .= sprintf( __( '<strong>How long lockouts will be remembered for ban:</strong> %s', 'better-wp-security' ), ITSEC_Modules::get_setting( 'global', 'blacklist_period' ) );
-		$description .= '</li><li>';
-		$description .= sprintf( __( '<strong>Host lockout message:</strong> %s', 'better-wp-security' ), ITSEC_Modules::get_setting( 'global', 'lockout_message' ) );
-		$description .= '</li><li>';
-		$description .= sprintf( __( '<strong>User lockout message:</strong> %s', 'better-wp-security' ), ITSEC_Modules::get_setting( 'global', 'user_lockout_message' ) );
-		$description .= '</li><li>';
-		$description .= sprintf( __( '<strong>Is this computer white-listed:</strong> %s', 'better-wp-security' ), ITSEC_Lib::is_ip_whitelisted( ITSEC_Lib::get_ip() ) === true ? __( 'yes', 'better-wp-security' ) : __( 'no', 'better-wp-security' ) );
-		$description .= '</li></ul>';
-
-		return $description;
-
+		return '';
 	}
 
 	/**
@@ -972,6 +946,19 @@ final class ITSEC_Lockout {
 	}
 
 	/**
+	 * Checks if temp host authorization is enabled.
+	 *
+	 * @return bool
+	 */
+	public function is_temp_authorization_enabled() {
+		if ( defined( 'ITSEC_DISABLE_TEMP_WHITELIST' ) && ITSEC_DISABLE_TEMP_WHITELIST ) {
+			return false;
+		}
+
+		return ITSEC_Modules::get_setting( 'global', 'automatic_temp_auth' );
+	}
+
+	/**
 	 * Retrieve a list of the temporary whitelisted IP addresses.
 	 *
 	 * @return array A map of IP addresses to their expiration time.
@@ -1062,13 +1049,50 @@ final class ITSEC_Lockout {
 	}
 
 	/**
+	 * Inserts an IP address into the htaccess ban list.
+	 *
+	 * @since 4.0
+	 *
+	 * @param string               $ip      The IP address to ban.
+	 * @param Lockout\Context|null $context The lockout context that caused the ban.
+	 *
+	 * @return boolean False if the IP is whitelisted, true otherwise.
+	 */
+	public function blacklist_ip( $ip, Lockout\Context $context = null ) {
+		$ip = sanitize_text_field( $ip );
+
+		if ( ITSEC_Lib::is_ip_banned( $ip ) ) {
+			// Already blacklisted.
+			return true;
+		}
+
+		if ( ITSEC_Lib::is_ip_whitelisted( $ip ) ) {
+			// Cannot blacklist a whitelisted IP.
+			return false;
+		}
+
+		do_action_deprecated( 'itsec-new-blacklisted-ip', array( $ip ), '6.7.0', 'itsec_new_banned_ip' );
+
+		/**
+		 * Fires when a new IP has been banned.
+		 *
+		 * This is primarily used by the Ban Users module.
+		 *
+		 * @param string               $ip      The IP address.
+		 * @param Lockout\Context|null $context The lockout context that caused the ban.
+		 */
+		do_action( 'itsec_new_banned_ip', $ip, $context );
+
+		return true;
+	}
+
+	/**
 	 * Check if the current user is temporarily whitelisted.
 	 *
 	 * @return bool
 	 */
 	public function is_visitor_temp_whitelisted() {
-
-		if ( defined( 'ITSEC_DISABLE_TEMP_WHITELIST' ) && ITSEC_DISABLE_TEMP_WHITELIST ) {
+		if ( ! $this->is_temp_authorization_enabled() ) {
 			return false;
 		}
 
@@ -1080,44 +1104,6 @@ final class ITSEC_Lockout {
 		}
 
 		return false;
-	}
-
-	/**
-	 * Inserts an IP address into the htaccess ban list.
-	 *
-	 * @since 4.0
-	 *
-	 * @param $ip
-	 *
-	 * @return boolean False if the IP is whitelisted, true otherwise.
-	 */
-	public function blacklist_ip( $ip ) {
-		$ip = sanitize_text_field( $ip );
-
-		if ( ITSEC_Lib::is_ip_blacklisted( $ip ) ) {
-			// Already blacklisted.
-			return true;
-		}
-
-		if ( ITSEC_Lib::is_ip_whitelisted( $ip ) ) {
-			// Cannot blacklist a whitelisted IP.
-			return false;
-		}
-
-		// The following action allows modules to handle the blacklist as needed. This is primarily useful for the Ban
-		// Users module.
-		do_action( 'itsec-new-blacklisted-ip', $ip );
-
-		return true;
-	}
-
-	/**
-	 * Register the purge lockout event.
-	 *
-	 * @param ITSEC_Scheduler $scheduler
-	 */
-	public function register_events( $scheduler ) {
-		$scheduler->schedule( ITSEC_Scheduler::S_DAILY, 'purge-lockouts' );
 	}
 
 	/**
@@ -1259,7 +1245,7 @@ final class ITSEC_Lockout {
 	public function register_notification( $notifications ) {
 		$notifications['lockout'] = array(
 			'subject_editable' => true,
-			'recipient'        => ITSEC_Notification_Center::R_USER_LIST_ADMIN_UPGRADE,
+			'recipient'        => ITSEC_Notification_Center::R_USER_LIST,
 			'schedule'         => ITSEC_Notification_Center::S_NONE,
 			'optional'         => true,
 		);
@@ -1274,9 +1260,9 @@ final class ITSEC_Lockout {
 	 */
 	public function notification_strings() {
 		return array(
-			'label'       => esc_html__( 'Site Lockouts', 'better-wp-security' ),
-			'description' => esc_html__( 'Various modules send emails to notify you when a user or host is locked out of your website.', 'better-wp-security' ),
-			'subject'     => esc_html__( 'Site Lockout Notification', 'better-wp-security' ),
+			'label'       => __( 'Site Lockouts', 'better-wp-security' ),
+			'description' => __( 'Various modules send emails to notify you when a user or host is locked out of your website.', 'better-wp-security' ),
+			'subject'     => __( 'Site Lockout Notification', 'better-wp-security' ),
 		);
 	}
 
@@ -1374,11 +1360,11 @@ final class ITSEC_Lockout {
 		$entry['module_display'] = esc_html__( 'Lockout', 'better-wp-security' );
 
 		if ( 'whitelisted-host-triggered-blacklist' === $code ) {
-			$entry['description'] = esc_html__( 'Whitelisted Host Triggered Blacklist', 'better-wp-security' );
+			$entry['description'] = esc_html__( 'Authorized Host Triggered Ban Conditions', 'better-wp-security' );
 		} elseif ( 'host-triggered-blacklist' === $code ) {
-			$entry['description'] = esc_html__( 'Host Triggered Blacklist', 'better-wp-security' );
+			$entry['description'] = esc_html__( 'Host Triggered Ban Conditions', 'better-wp-security' );
 		} elseif ( 'whitelisted-host-triggered-host-lockout' === $code ) {
-			$entry['description'] = esc_html__( 'Whitelisted Host Triggered Host Lockout', 'better-wp-security' );
+			$entry['description'] = esc_html__( 'Authorized Host Triggered Host Lockout', 'better-wp-security' );
 		} elseif ( 'host-lockout' === $code ) {
 			if ( isset( $data[0] ) ) {
 				$entry['description'] = sprintf( wp_kses( __( 'Host Lockout: <code>%s</code>', 'better-wp-security' ), array( 'code' => array() ) ), $data[0] );
@@ -1386,7 +1372,7 @@ final class ITSEC_Lockout {
 				$entry['description'] = esc_html__( 'Host Lockout', 'better-wp-security' );
 			}
 		} elseif ( 'whitelisted-host-triggered-user-lockout' === $code ) {
-			$entry['description'] = esc_html__( 'Whitelisted Host Triggered User Lockout', 'better-wp-security' );
+			$entry['description'] = esc_html__( 'Authorized Host Triggered User Lockout', 'better-wp-security' );
 		} elseif ( 'user-lockout' === $code ) {
 			if ( isset( $data[0] ) ) {
 				$user = get_user_by( 'id', $data[0] );
@@ -1398,7 +1384,7 @@ final class ITSEC_Lockout {
 				$entry['description'] = esc_html__( 'User Lockout', 'better-wp-security' );
 			}
 		} elseif ( 'whitelisted-host-triggered-username-lockout' === $code ) {
-			$entry['description'] = esc_html__( 'Whitelisted Host Triggered Username Lockout', 'better-wp-security' );
+			$entry['description'] = esc_html__( 'Authorized Host Triggered Username Lockout', 'better-wp-security' );
 		} elseif ( 'username-lockout' === $code ) {
 			if ( isset( $data[0] ) ) {
 				$entry['description'] = sprintf( wp_kses( __( 'Username Lockout: <code>%s</code>', 'better-wp-security' ), array( 'code' => array() ) ), $data[0] );
