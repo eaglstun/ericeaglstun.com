@@ -1,0 +1,11 @@
+baseURL = "https://ericeaglstun.com/"
+languageCode = "en-us"
+title = "Eric Eaglstun"
+theme = 'terminal'
+
+Copyright = "&copy; 2005-2023"
+
+[params]
+    [params.logo]
+      logoText = "Eric Eaglstun"
+      logoHomeLink = "/"
