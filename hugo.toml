@@ -1,4 +1,36 @@
-baseURL = 'https://example.org/'
-languageCode = 'en-us'
+baseURL = 'https://ericeaglstun.com/'
+locale = 'en-us'
 title = 'Eric Eaglstun'
 theme = 'ee'
+
+[params]
+  tagline = "Software engineer & musician in Boise, Idaho."
+  description = "Eric Eaglstun — software engineer and musician in Boise, Idaho. Full-stack developer (TypeScript, React, Node) and maker."
+  photo = "/img/eric.jpg"
+
+  # Set active = true to show a link on the site; false keeps it here in config
+  # (and in the repo) but hides it from the live page.
+  [[params.links]]
+    name = "GitHub"
+    url = "https://github.com/eaglstun"
+    active = true
+  [[params.links]]
+    name = "Instagram"
+    url = "https://www.instagram.com/eaglstun.jpg/"
+    active = true
+  [[params.links]]
+    name = "Flickr"
+    url = "https://www.flickr.com/photos/post-postmodern"
+    active = false
+  [[params.links]]
+    name = "Tumblr"
+    url = "https://eaglstun.tumblr.com/"
+    active = false
+  [[params.links]]
+    name = "Facebook"
+    url = "https://www.facebook.com/eaglstun.tar"
+    active = false
+  [[params.links]]
+    name = "Rack & Pinecone"
+    url = "https://rack.and.pinecone.website/"
+    active = false

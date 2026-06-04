@@ -1,0 +1,11 @@
+{{ define "title" }}Page not found &middot; {{ .Site.Title }}{{ end }}
+{{ define "main" }}
+<section class="notfound">
+  <p class="notfound-code">404</p>
+  <h1>This page wandered off.</h1>
+  <p class="tagline">The link is broken or the page never existed. Either way, it isn't here.</p>
+  <nav class="links" aria-label="Recover">
+    <a href="/">Back home</a>
+  </nav>
+</section>
+{{ end }}

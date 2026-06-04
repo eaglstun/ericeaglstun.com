@@ -1,4 +1,37 @@
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
+<section class="hero">
+  {{ with .Site.Params.photo }}<img class="hero-photo" src="{{ . }}" alt="Eric Eaglstun taking a phone photo in a shattered-mirror art installation, a rainbow reflected across the glass shards" width="860" height="822">{{ end }}
+  <div class="hero-text">
+    <h1>{{ .Site.Title }}</h1>
+    {{ with .Site.Params.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+<section class="bio">
   {{ .Content }}
+</section>
+
+{{ if or .Site.Params.links .Site.Params.email }}
+<nav class="links" aria-label="Find me elsewhere">
+  {{ range where .Site.Params.links "active" true }}
+  <a href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} rel="me"{{ end }}>{{ .name }}</a>
+  {{ end }}
+  {{ with .Site.Params.email }}
+  <a class="email-link" data-addr="{{ . | base64Encode }}" href="#">Email</a>
+  {{ end }}
+</nav>
+{{ end }}
+
+{{ with .Site.Params.email }}
+<script>
+  (function () {
+    document.querySelectorAll('a.email-link').forEach(function (a) {
+      try {
+        a.setAttribute('href', 'mailto:' + atob(a.getAttribute('data-addr')));
+        a.removeAttribute('data-addr');
+      } catch (e) {}
+    });
+  })();
+</script>
+{{ end }}
 {{ end }}
