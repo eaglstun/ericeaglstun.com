@@ -34,3 +34,19 @@ theme = 'ee'
     name = "Rack & Pinecone"
     url = "https://rack.and.pinecone.website/"
     active = false
+  [[params.links]]
+    name = "YouTube"
+    url = "https://www.youtube.com/@EricEaglstun"
+    active = false
+  [[params.links]]
+    name = "LinkedIn"
+    url = "https://www.linkedin.com/in/ericeaglstun/"
+    active = false
+  [[params.links]]
+    name = "Threads"
+    url = "https://www.threads.com/@eaglstun.ai"
+    active = false
+  [[params.links]]
+    name = "Hugging Face"
+    url = "https://huggingface.co/postpostmodern"
+    active = false
