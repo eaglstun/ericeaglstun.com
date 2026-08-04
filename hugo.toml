@@ -3,6 +3,11 @@ locale = 'en-us'
 title = 'Eric Eaglstun'
 theme = 'ee'
 
+# One page, no blog. Don't generate taxonomy list pages (/categories/, /tags/).
+disableKinds = ['taxonomy', 'term']
+
+[taxonomies]
+
 [params]
   tagline = "Software engineer & musician in Boise, Idaho."
   description = "Eric Eaglstun — software engineer and musician in Boise, Idaho. Full-stack developer (TypeScript, React, Node) and maker."
