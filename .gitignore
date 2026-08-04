@@ -3,3 +3,4 @@ NOTES.md
 .DS_Store
 deploy.sh
 one-on-one/
+.claude/
