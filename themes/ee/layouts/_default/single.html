@@ -1,4 +1,14 @@
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
+<article class="page">
+  <nav class="page-nav" aria-label="Primary">
+    <a href="/">← Eric Eaglstun</a>
+  </nav>
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="tagline">{{ . }}</p>{{ end }}
+  </header>
+  <div class="page-content">
+    {{ .Content }}
+  </div>
+</article>
 {{ end }}

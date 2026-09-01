@@ -1,0 +1,6 @@
+name = "shoebox"
+description = '''Eric's idea catcher and weekly collision engine. Use to capture a stray idea fast with "shoebox this", "save this idea", or "stash this"; or to resurface old ideas with "shake the shoebox", "what's in the shoebox", or a weekly review. The point is collision, not storage.'''
+sandbox_mode = "workspace-write"
+developer_instructions = '''
+Before doing any task, locate the repository root and read `.agents/agents/shoebox.md` completely. That Markdown file is the canonical, harness-neutral agent definition. Follow its body and frontmatter constraints as your instructions. If it is unavailable, stop and report that the canonical definition could not be loaded. Do not edit it unless the user explicitly asks to change the agent definition.
+'''

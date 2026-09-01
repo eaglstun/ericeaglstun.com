@@ -13,6 +13,7 @@
 
 {{ if or .Site.Params.links .Site.Params.email }}
 <nav class="links" aria-label="Find me elsewhere">
+  <a href="/projects/">Projects</a>
   {{ range where .Site.Params.links "active" true }}
   <a href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} rel="me"{{ end }}>{{ .name }}</a>
   {{ end }}
