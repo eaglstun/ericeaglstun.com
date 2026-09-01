@@ -11,28 +11,8 @@
   {{ .Content }}
 </section>
 
-{{ if or .Site.Params.links .Site.Params.email }}
-<nav class="links" aria-label="Find me elsewhere">
-  <a href="/projects/">Projects</a>
-  {{ range where .Site.Params.links "active" true }}
-  <a href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} rel="me"{{ end }}>{{ .name }}</a>
-  {{ end }}
-  {{ with .Site.Params.email }}
-  <a class="email-link" data-addr="{{ . | base64Encode }}" href="#">Email</a>
-  {{ end }}
-</nav>
-{{ end }}
-
-{{ with .Site.Params.email }}
-<script>
-  (function () {
-    document.querySelectorAll('a.email-link').forEach(function (a) {
-      try {
-        a.setAttribute('href', 'mailto:' + atob(a.getAttribute('data-addr')));
-        a.removeAttribute('data-addr');
-      } catch (e) {}
-    });
-  })();
-</script>
-{{ end }}
+<a class="projects-link" href="/projects/">
+  <span>See what I've been working on</span>
+  <span aria-hidden="true">→</span>
+</a>
 {{ end }}

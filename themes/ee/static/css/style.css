@@ -122,39 +122,37 @@ h1 {
   text-underline-offset: 0.14em;
 }
 
-/* Links */
-.links {
+/* Projects */
+.projects-link {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   margin-top: 2.5rem;
-}
-
-.links a {
-  font-size: 0.9375rem;
   text-decoration: none;
   color: var(--ink);
-  padding: 0.4rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fffdf9;
-  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  transition: color 0.15s ease, padding-left 0.15s ease, padding-right 0.15s ease;
 }
 
-.links a:hover {
+.projects-link:hover {
   color: var(--accent);
-  border-color: var(--accent);
-  transform: translateY(-1px);
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
 }
 
-.links a:focus-visible {
+.projects-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .links a { transition: none; }
-  .links a:hover { transform: none; }
+  .projects-link { transition: none; }
 }
 
 /* 404 */
@@ -189,8 +187,40 @@ footer {
   border-top: 1px solid var(--line);
   font-size: 0.85rem;
   color: var(--muted);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.9rem;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+.footer-links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 @media (max-width: 26rem) {
   .hero-photo { max-width: 100%; }
+
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-links { justify-content: flex-start; }
 }

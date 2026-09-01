@@ -1,3 +1,10 @@
 <footer>
   <p>{{ now.Year }} {{ .Site.Title }}</p>
+  {{ with where .Site.Params.links "active" true }}
+  <nav class="footer-links" aria-label="Find me elsewhere">
+    {{ range . }}
+    <a href="{{ .url }}" rel="me">{{ .name }}</a>
+    {{ end }}
+  </nav>
+  {{ end }}
 </footer>
