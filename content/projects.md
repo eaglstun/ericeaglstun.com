@@ -75,7 +75,7 @@ Dragged a fascinating 2020 face-upscaling project onto modern Python and PyTorch
 
 Added the custom Talkie 1930 model architecture to Ollama’s native MLX runner, including a lossless tokenizer conversion path. The result is a modern local-model server running a 13-billion-parameter model that has never read anything written after 1930.
 
-[Browse the Ollama fork](https://github.com/eaglstun/ollama)
+[Browse the Ollama fork](https://github.com/eaglstun/ollama) · [Read the first Talkie post](https://ai.ericeaglstun.com/practice/talkie-on-apple-silicon/)
 
 ### Smaller, sharp fixes
 

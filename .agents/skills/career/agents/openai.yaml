@@ -1,0 +1,5 @@
+interface:
+  display_name: "Career"
+  short_description: "Track job leads, applications, and interviews"
+  default_prompt: "Use $career to capture this job lead and tell me the next action."
+

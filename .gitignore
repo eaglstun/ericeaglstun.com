@@ -4,3 +4,6 @@ NOTES.md
 deploy.sh
 one-on-one/
 .claude/
+.agents/skills/career/records/
+.agents/inbox/
+.agents/skills/things-to-do/current/boise-events/fetch-log.md
