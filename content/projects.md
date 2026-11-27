@@ -83,4 +83,4 @@ The nanochat fork adds real MPS synchronization, timing, and peak-memory reporti
 
 [nanochat](https://github.com/eaglstun/nanochat) · [CorridorKey](https://github.com/eaglstun/CorridorKey)
 
-More code, including the experiments too odd or unfinished to explain here, is on [GitHub](https://github.com/eaglstun), and the tidier version of the story is on [LinkedIn](https://www.linkedin.com/in/ericeaglstun/).
+More code, including the experiments too odd or unfinished to explain here, is on [GitHub](https://github.com/eaglstun). The small fine-tuned models with strong personalities, including one that declines to be an assistant, live on [Hugging Face](https://huggingface.co/postpostmodern). The tidier version of the story is on [LinkedIn](https://www.linkedin.com/in/ericeaglstun/).
