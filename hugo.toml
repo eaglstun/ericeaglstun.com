@@ -54,4 +54,4 @@ disableKinds = ['taxonomy', 'term']
   [[params.links]]
     name = "Hugging Face"
     url = "https://huggingface.co/postpostmodern"
-    active = false
+    active = true

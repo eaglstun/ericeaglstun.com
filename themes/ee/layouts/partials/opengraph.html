@@ -1,0 +1,14 @@
+{{- $title := cond .IsHome .Site.Title (.Title | default .Site.Title) -}}
+{{- $description := .Description | default .Summary | default .Site.Params.description | plainify | truncate 200 -}}
+{{- $image := .Params.image | default .Site.Params.photo -}}
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+{{ with $image }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+<meta name="twitter:card" content="{{ if $image }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+{{ with $image }}<meta name="twitter:image" content="{{ . | absURL }}">{{ end }}
+<meta name="description" content="{{ $description }}">
